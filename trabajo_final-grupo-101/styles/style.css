@@ -1,0 +1,689 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y RESET (Aplica a todas las páginas / general)
+   ========================================================================== */
+:root {
+  --navy: #071E38;
+  --teal: #00D1C5;
+  --white: #fff;
+  --mist: #F2F6F8;
+  --ink: #10283E;
+  --muted: #536779;
+  --line: #DCE5EA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #E8EEF2;
+  color: var(--ink);
+  font-size: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 24px;
+}
+
+.contenedor-pagina {
+  width: min(1440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ==========================================================================
+   2. ESTRUCTURA BASE DE LA TARJETA / DIAPOSITIVA (Aplica a todas las páginas)
+   ========================================================================== */
+.tarjeta {
+  width: min(1440px, 100%);
+  height: calc(100vh - 82px);
+  min-height: 720px;
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: 0 18px 60px #071E3818;
+  padding: 28px 48px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 100%;
+  background: var(--teal);
+}
+
+
+/* ==========================================================================
+   3. CABECERAS, PIES Y NAVEGACIÓN (Header y Footer de las páginas)
+   ========================================================================== */
+.navegacion-presentacion,
+.cabecera-tarjeta,
+.pie-tarjeta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cabecera-tarjeta,
+.pie-tarjeta {
+  color: #718394;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.cabecera-tarjeta {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+
+.pie-tarjeta {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.navegacion-presentacion {
+  height: 48px;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.navegacion-presentacion a {
+  color: var(--navy);
+  text-decoration: none;
+  padding: 9px 15px;
+  border: 1px solid #C9D6DE;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 18px;
+}
+
+.navegacion-presentacion a:hover {
+  background: var(--teal);
+}
+
+.fin-presentacion {
+  color: #A0B3C0;
+  font-size: 18px;
+}
+
+
+/* ==========================================================================
+   4. TIPOGRAFÍA Y TEXTOS (Títulos, subtítulos y párrafos de todas las páginas)
+   ========================================================================== */
+.antetitulo {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #168F8A;
+  margin: 0 0 6px;
+}
+
+.tarjeta h1 {
+  font-size: 40px;
+  line-height: 1.08;
+  margin: 0;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.subtitulo {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.eslogan {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.texto-cuerpo {
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--muted);
+  max-width: 620px;
+}
+
+
+/* ==========================================================================
+   5. DISEÑO DE CONTENIDO Y LISTAS (Layouts de columnas y viñetas)
+   ========================================================================== */
+.dos-columnas,
+.portada-principal,
+.disposicion-boceto,
+.disposicion-conclusion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  flex: 1;
+  padding: 12px 0;
+  min-height: 0;
+}
+
+.portada-principal,
+.disposicion-conclusion {
+  grid-template-columns: 1.1fr .9fr;
+}
+
+.puntos {
+  margin: 0;
+  padding-left: 27px;
+  display: grid;
+  gap: 9px;
+}
+
+.puntos li {
+  font-size: 24px;
+  line-height: 1.22;
+}
+
+.puntos li::marker {
+  color: #00AFA6;
+}
+
+.puntos-compactos li {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  margin-bottom: 4px;
+}
+
+.marca-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+
+/* ==========================================================================
+   6. COMPONENTES ESPECÍFICOS DE DIAPOSITIVAS (Visuales, tarjetas, errores, etc.)
+   ========================================================================== */
+
+/* Elementos genéricos y visuales de tarjetas secundarias */
+.visual,
+.mini-calendario,
+.elemento-benchmark,
+.tarjeta-tienda,
+.problema {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+/* Diapositiva 1 / Portada y Agradecimientos: Bloques oscuros laterales */
+.visual-marca,
+.visual-agradecimientos,
+.visual-boceto {
+  background: var(--navy);
+  border-radius: 24px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 28px;
+  text-align: center;
+}
+
+.bloque-cierre {
+  background: var(--navy);
+  border-radius: 24px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+.bloque-cierre h2 {
+  font-size: 28px;
+  color: var(--teal);
+  margin: 0 0 10px;
+}
+
+.bloque-cierre p {
+  font-size: 18px;
+  line-height: 1.35;
+  color: #EAF4F7;
+  margin: 0 0 16px;
+}
+
+.firma-grupo {
+  font-size: 16px;
+  font-weight: 700;
+  color: #B8C9D4;
+}
+
+.logo-grande {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  border-radius: 28px;
+  background: #19385C;
+  padding: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Bocetos y componentes de interfaz */
+.imagen-boceto {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.visual-componentes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.demo-componente {
+  display: grid;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.tarjeta-tienda {
+  padding: 8px 12px !important;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.tarjeta-tienda img {
+  width: 85px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Pantallas de error */
+.visual-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.tarjeta-error {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tarjeta-error img {
+  width: 100%;
+  height: 100%;
+  max-height: 170px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.tarjeta-error h2 {
+  font-size: 40px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.tarjeta-error p {
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.tarjeta-error small {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Diapositiva 4 (HTML): Marco dual para imágenes comparativas */
+.visual-marco-dual {
+  background: #F9FBFC;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.caja-mitad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  height: 100%;
+}
+
+.etiqueta-mitad {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.imagen-mitad {
+  width: 100%;
+  height: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Diapositiva 9 (Fragmento de CSS): Contenedor y captura del código */
+.visual-codigo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.visual-codigo-ajustado {
+  max-height: 480px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagen-css-fragmento {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: #0D2034;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.ventana-codigo {
+  width: 100%;
+  background: #0D2034;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #EAF4F7;
+}
+
+.barra-ventana {
+  height: 42px;
+  background: #142D46;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+}
+
+.barra-ventana i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6E8799;
+}
+
+.barra-ventana span {
+  font-size: 18px;
+  color: #B8C9D4;
+  margin-left: 10px;
+}
+
+.ventana-codigo pre {
+  margin: 0;
+  padding: 16px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ventana-codigo code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #B9F4ED;
+}
+
+/* Diapositiva 10 (Retos y problemas): Tarjetas de detalle y rejillas */
+.visual-problemas {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.tarjeta-problema-detalle {
+  background: #F9FBFC;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarjeta-problema-detalle h2 {
+  font-size: 40px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.tarjeta-problema-detalle p {
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.telefono {
+  width: 255px;
+  background: #fff;
+  border: 7px solid var(--navy);
+  border-radius: 26px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 12px 30px #071E3820;
+  margin: auto;
+}
+
+.telefono img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.telefono b,
+.telefono small {
+  font-size: 18px;
+}
+
+.telefono small {
+  color: var(--muted);
+}
+
+.boton-simulado,
+.boton-demo {
+  display: inline-block;
+  text-align: center;
+  background: var(--teal);
+  color: var(--navy);
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rejilla-pact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.rejilla-pact > div {
+  background: #F2F8F9;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 3px;
+}
+
+.rejilla-pact b {
+  font-size: 24px;
+  color: #009D96;
+}
+
+.rejilla-pact span {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rejilla-pact small {
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--muted);
+}
+
+.destacado {
+  margin-top: 14px;
+  background: #E7FAF8;
+  border-left: 5px solid var(--teal);
+  padding: 11px 15px;
+  border-radius: 0 12px 12px 0;
+}
+
+.destacado b,
+.destacado p {
+  font-size: 18px;
+}
+
+.destacado b {
+  color: var(--navy);
+}
+
+.destacado p {
+  line-height: 1.25;
+  margin: 4px 0 0;
+}
+
+
+/* ==========================================================================
+   7. DISEÑO RESPONSIVE / MEDIA QUERIES (Aplica a pantallas pequeñas)
+   ========================================================================== */
+@media (max-width: 900px) {
+  body {
+    padding: 8px;
+  }
+  .tarjeta {
+    height: auto;
+    min-height: calc(100vh - 64px);
+    padding: 20px;
+    overflow: visible;
+  }
+  .dos-columnas,
+  .portada-principal,
+  .disposicion-boceto,
+  .disposicion-conclusion {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .rejilla-pact {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Columna derecha */
+.columna-derecha {
+    width: 100%;
+    margin: 0;
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+/* Primera imagen */
+.imagen-interfaz {
+    width: 100%;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-interfaz img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Segunda imagen */
+.segunda-imagen {
+    width: 100%;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.segunda-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}

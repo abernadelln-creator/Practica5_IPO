@@ -1,0 +1,10 @@
+Coloca aquí la carpeta de imágenes original del proyecto.
+Los HTML hacen referencia a los recursos de imagen usados por el prototipo, por ejemplo:
+- nexora.png
+- menorque.png
+- Hype.jpeg
+- corte_pelo.jpg
+- corte_barba.jpg
+- y las imágenes utilizadas en index.html.
+
+No se han incluido imágenes porque no se adjuntó la carpeta images original.

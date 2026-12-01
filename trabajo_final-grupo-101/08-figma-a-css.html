@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Presentación del proyecto Nexora, Grupo 101, IPO.">
+    <title>08. De Figma a CSS · Nexora</title>
+    <link rel="icon" href="images/nexora.png">
+    <link rel="stylesheet" href="styles/style.css">
+  </head>
+  <body>
+    <div class="contenedor-pagina">
+      <nav class="navegacion-presentacion" aria-label="Navegación de la presentación">
+        <a href="07-html.html" aria-label="Diapositiva anterior">← Anterior</a>
+        <span>GRUPO 101 · NEXORA · 08/11</span>
+        <a href="09-css-fragmento.html" aria-label="Diapositiva siguiente">Siguiente →</a>
+      </nav>
+
+      <main class="tarjeta">
+        <header class="cabecera-tarjeta">
+          <div>
+            <p class="antetitulo">PRÁCTICA 4 · IPO</p>
+            <h1>De Figma a CSS</h1>
+            <p class="subtitulo">Tipografía, paleta de colores y traducción al código base</p>
+          </div>
+          <img class="marca-logo" src="images/nexora.png" alt="Logotipo de Nexora">
+        </header>
+
+        <div class="dos-columnas">
+          <div>
+            <ul class="puntos puntos-compactos">
+              <li><b>Tipografía base:</b> Se utiliza <code>font-family: Arial, Helvetica, sans-serif;</code> para garantizar una legibilidad limpia y estándar en todas las pantallas.</li>
+              <li><b>Paleta de colores (:root):</b> Definición de variables CSS para mantener la coherencia visual (color principal turquesa <code>--primary: #53d5bd</code>, negro, blanco y grises).</li>
+              <li><b>Estructura móvil (App Screen):</b> Contenedores diseñados con un ancho máximo de 390px y adaptación responsive a 430px en escritorio.</li>
+              <li><b>Modularidad y componentes:</b> Clases reutilizables para tarjetas, buscadores, filtros y pasarelas de pago de la barbería.</li>
+            </ul>
+          </div>
+
+          <div class="visual-codigo">
+            <div class="ventana-codigo">
+              <div class="barra-ventana">
+                <i></i><i></i><i></i>
+                <span>styles/style.css · Variables y Tipografía</span>
+              </div>
+              <pre><code>
+                body {
+                    font-family: Arial, Helvetica, sans-serif;
+                    background: #f5f5f5;
+                    color: #222;
+                    font-size: 14px;
+                }
+
+                :root {
+                    --primary: #53d5bd;
+                    --black: #000000;
+                    --white: #ffffff;
+                    --gray: #888888;
+                    --light-gray: #eeeeee;
+                }
+               </code></pre>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pie-tarjeta">
+          <span>NEXORA · RESERVAS DE BARBERÍA</span>
+          <span>08 / 11</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

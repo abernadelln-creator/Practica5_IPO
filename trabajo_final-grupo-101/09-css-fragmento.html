@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Presentación del proyecto Nexora, Grupo 101, IPO.">
+    <title>09. Fragmento de CSS · Nexora</title>
+    <link rel="icon" href="images/nexora.png">
+    <link rel="stylesheet" href="styles/style.css">
+  </head>
+  <body>
+    <div class="contenedor-pagina">
+      <nav class="navegacion-presentacion" aria-label="Navegación de la presentación">
+        <a href="08-figma-a-css.html" aria-label="Diapositiva anterior">← Anterior</a>
+        <span>GRUPO 101 · NEXORA · 09/11</span>
+        <a href="10-dificultades.html" aria-label="Diapositiva siguiente">Siguiente →</a>
+      </nav>
+
+      <main class="tarjeta">
+        <header class="cabecera-tarjeta">
+          <div>
+            <p class="antetitulo">PRÁCTICA 4 · IPO</p>
+            <h1>Fragmento de CSS</h1>
+            <p class="subtitulo">Análisis detallado de la clase .tarjeta línea por línea</p>
+          </div>
+          <img class="marca-logo" src="images/nexora.png" alt="Logotipo de Nexora">
+        </header>
+
+        <div class="dos-columnas">
+          <div>
+            <ul class="puntos puntos-compactos">
+              <li><b>.tarjeta:</b> Selector de clase aplicado a la etiqueta principal <code><main></code>.</li>
+              <li><b>width y height:</b> Fija el ancho máximo a 1440px y calcula la altura restando 82px al navegador.</li>
+              <li><b>background y border-radius:</b> Define el fondo blanco y redondea las esquinas 24px.</li>
+              <li><b>box-shadow y padding:</b> Añade una sombra suave de profundidad y los márgenes interiores.</li>
+              <li><b>display: flex & column:</b> Convierte el contenedor en flexible y organiza los elementos en vertical.</li>
+              <li><b>position & overflow:</b> Permite posicionar elementos hijos y oculta lo que sobresalga.</li>
+            </ul>
+          </div>
+
+          <div class="visual-codigo visual-codigo-ajustado">
+            <img class="imagen-css-fragmento" src="images/css-10-lineas.png" alt="Captura del código CSS de la clase tarjeta">
+          </div>
+        </div>
+
+        <footer class="pie-tarjeta">
+          <span>NEXORA · RESERVAS DE BARBERÍA</span>
+          <span>09 / 11</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
